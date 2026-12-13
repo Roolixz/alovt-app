@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Арифметические и логические основы вычислительной техники</title>
+  <meta name="description" content="Учебный справочник (36 терминов и формул) и тест (24 вопроса) по дисциплине «Арифметические и логические основы вычислительной техники».">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="АЛОВТ">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --paper: #f6f4ee;
+      --card: #fdfcf9;
+      --card-muted: #efece3;
+      --ink: #1a1917;
+      --ink-soft: #4e4b44;
+      --ink-faint: #7a766d;
+      --accent: #c93b20;
+      --accent-soft: #fae8e3;
+      --ok: #1f6f43;
+      --ok-soft: #e5f3ea;
+      --bad: #b8291d;
+      --bad-soft: #fceae8;
+      --grid-line: rgba(26, 25, 23, 0.055);
+      --border: 1.5px solid #1a1917;
+      --shadow: 3px 3px 0 #1a1917;
+      --shadow-sm: 2px 2px 0 #1a1917;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      border-bottom: var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      max-width: 520px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: var(--border);
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .mode-btn + .mode-btn {
+      border-left: var(--border);
+    }
+
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border: var(--border);
+      background: var(--card);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .progress-bar-mini {
+      width: 64px;
+      height: 7px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .progress-bar-mini > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .install-btn {
+      border: var(--border);
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .install-btn:hover {
+      background: #a92f17;
+    }
+
+    .install-btn[hidden], .offline-pill[hidden] {
+      display: none !important;
+    }
+
+    .offline-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border: 1px solid var(--ink);
+      background: var(--card-muted);
+      color: var(--ink-soft);
+    }
+
+    /* Main container */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+
+    .view[hidden] {
+      display: none !important;
+    }
+
+    /* Topic index strip */
+    .topic-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .topic-tab {
+      text-align: left;
+      border: var(--border);
+      background: var(--card);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .topic-tab:hover {
+      background: var(--card-muted);
+    }
+
+    .topic-tab.active {
+      background: var(--ink);
+      color: var(--card);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    .topic-tab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.85;
+    }
+
+    .topic-tab-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.28;
+    }
+
+    /* Utility bar */
+    .utility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: var(--border);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 11px;
+      border: var(--border);
+      background: var(--paper);
+      font-size: 14px;
+    }
+
+    .search-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn {
+      border: var(--border);
+      background: var(--card);
+      padding: 7px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--card-muted);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2f2d29;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #a92f17;
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      background: #175734;
+    }
+
+    .btn-ghost {
+      box-shadow: none;
+      background: transparent;
+      border-style: dashed;
+      font-weight: 500;
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+
+    .confirm-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      padding: 4px 8px;
+    }
+
+    .confirm-inline[hidden] { display: none !important; }
+
+    /* Asymmetric catalog workspace */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 380px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .list-panel {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .list-header {
+      padding: 12px 14px;
+      border-bottom: var(--border);
+      background: var(--card-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .list-header-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .list-header-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .term-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .term-item {
+      border-bottom: 1px solid rgba(26, 25, 23, 0.16);
+    }
+
+    .term-item:last-child {
+      border-bottom: none;
+    }
+
+    .term-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 11px 14px;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 20px;
+      align-items: start;
+      gap: 8px;
+      transition: background 0.1s ease;
+    }
+
+    .term-btn:hover {
+      background: var(--paper);
+    }
+
+    .term-btn.active {
+      background: var(--accent-soft);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .term-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      padding-top: 2px;
+    }
+
+    .term-btn.active .term-code {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .term-name {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .term-subtopic {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+
+    .term-mark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ok);
+      text-align: right;
+    }
+
+    .list-footer {
+      padding: 10px 14px;
+      border-top: var(--border);
+      background: var(--paper);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    /* Detail card */
+    .detail-panel {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 74px;
+    }
+
+    .detail-top {
+      padding: 13px 20px;
+      border-bottom: var(--border);
+      background: var(--card-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kind-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-body {
+      padding: 22px 24px 20px;
+    }
+
+    .detail-title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      margin: 0 0 6px;
+    }
+
+    .definition-box {
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .hidden-veil {
+      border: 1.5px dashed var(--ink);
+      background: var(--paper);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hidden-veil p {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    /* Mathematical formulas (pure HTML/CSS) */
+    .formula-block {
+      border: var(--border);
+      border-left: 5px solid var(--accent);
+      background: var(--paper);
+      padding: 13px 16px;
+      margin: 0 0 18px;
+      overflow-x: auto;
+    }
+
+    .formula-expr {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .formula-note {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .overline {
+      text-decoration: overline;
+      text-decoration-thickness: 1.5px;
+      padding-top: 1px;
+      display: inline-block;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid var(--ink);
+      padding: 0 4px 2px;
+    }
+
+    .frac .den {
+      padding: 2px 4px 0;
+    }
+
+    .example-block {
+      border-top: 1px solid rgba(26, 25, 23, 0.2);
+      padding-top: 14px;
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .example-block code {
+      font-family: var(--font-mono);
+      background: var(--card-muted);
+      padding: 1px 5px;
+      border: 1px solid rgba(26, 25, 23, 0.2);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .detail-footer {
+      padding: 12px 20px;
+      border-top: var(--border);
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .detail-nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Mobile overlay for term card */
+    .mobile-close-btn {
+      display: none;
+    }
+
+    /* Test mode */
+    .test-setup-card, .test-run-card, .test-result-card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .panel-head {
+      padding: 16px 22px;
+      border-bottom: var(--border);
+      background: var(--card-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+    }
+
+    .panel-body {
+      padding: 22px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .setup-box {
+      border: var(--border);
+      background: var(--paper);
+      padding: 14px 16px;
+    }
+
+    .setup-box h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    .scope-select {
+      width: 100%;
+      padding: 9px 10px;
+      border: var(--border);
+      background: var(--card);
+      font-size: 14px;
+    }
+
+    .checkbox-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .test-hint {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 12px;
+    }
+
+    /* Question Matrix */
+    .q-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 12px 22px;
+      border-bottom: var(--border);
+      background: var(--paper);
+    }
+
+    .q-cell {
+      width: 31px;
+      height: 31px;
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-cell.answered {
+      background: var(--card-muted);
+      border-color: var(--ink);
+      box-shadow: inset 0 -4px 0 var(--ink);
+    }
+
+    .q-cell.current {
+      background: var(--ink);
+      color: var(--card);
+      box-shadow: 2px 2px 0 var(--accent);
+    }
+
+    .q-topic-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.38;
+      margin: 0 0 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      border: var(--border);
+      background: var(--paper);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      transition: background 0.1s ease, transform 0.08s ease;
+    }
+
+    .opt-btn:hover {
+      background: var(--card-muted);
+    }
+
+    .opt-btn.selected {
+      background: var(--ink);
+      color: var(--card);
+      box-shadow: 3px 3px 0 var(--accent);
+      transform: translate(-1px, -1px);
+    }
+
+    .opt-key {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid currentColor;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .test-run-footer {
+      padding: 14px 22px;
+      border-top: var(--border);
+      background: var(--paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Protocol / Results */
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric-card {
+      border: var(--border);
+      background: var(--paper);
+      padding: 14px 16px;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .stats-table th, .stats-table td {
+      border: var(--border);
+      padding: 8px 11px;
+      text-align: left;
+    }
+
+    .stats-table th {
+      background: var(--card-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .stats-table td.num-col {
+      font-family: var(--font-mono);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .review-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      border: var(--border);
+    }
+
+    .filter-pill {
+      border: none;
+      background: var(--paper);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .filter-pill + .filter-pill {
+      border-left: var(--border);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      border: var(--border);
+      padding: 14px 16px;
+      background: var(--paper);
+    }
+
+    .review-item.is-ok {
+      border-left: 5px solid var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .review-item.is-bad {
+      border-left: 5px solid var(--bad);
+      background: var(--bad-soft);
+    }
+
+    .review-q {
+      font-weight: 700;
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .review-meta {
+      font-size: 13.5px;
+      margin: 4px 0;
+    }
+
+    .review-exp {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(26, 25, 23, 0.25);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .topic-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .brand-title {
+        font-size: 16px;
+      }
+      .shell {
+        padding: 14px 14px 36px;
+      }
+      .topic-strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        padding-bottom: 6px;
+        gap: 8px;
+      }
+      .topic-tab {
+        flex: 0 0 215px;
+        scroll-snap-align: start;
+      }
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-panel {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 0;
+        z-index: 90;
+        border: none;
+        box-shadow: none;
+        overflow-y: auto;
+        background: var(--card);
+      }
+      .detail-panel.mobile-open {
+        display: flex;
+        flex-direction: column;
+      }
+      .detail-body {
+        flex: 1 0 auto;
+        padding: 18px 16px;
+      }
+      .detail-title {
+        font-size: 21px;
+      }
+      .mobile-close-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .setup-grid, .score-banner {
+        grid-template-columns: 1fr;
+      }
+      .panel-body, .panel-head, .q-matrix, .test-run-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="brand-title">Арифметические и логические основы вычислительной техники</h1>
+      <div class="topbar-controls">
+        <span id="offlineBadge" class="offline-pill" hidden>Офлайн</span>
+        <nav class="mode-switch" aria-label="Режим работы">
+          <button id="btnModeCatalog" class="mode-btn active" type="button">Справочник · 36</button>
+          <button id="btnModeTest" class="mode-btn" type="button">Тест · 24</button>
+        </nav>
+        <div class="progress-pill" title="Прогресс изучения справочника">
+          <span id="learnedText">Изучено: 0 / 36</span>
+          <span class="progress-bar-mini" aria-hidden="true"><span id="learnedBar"></span></span>
+        </div>
+        <button id="btnInstallPwa" class="install-btn" type="button" hidden>Установить</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- CATALOG VIEW -->
+    <section id="viewCatalog" class="view">
+      <div id="topicStrip" class="topic-strip" role="tablist" aria-label="Темы дисциплины"></div>
+
+      <div class="utility-bar">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="Поиск по всем 36 терминам и формулам..." aria-label="Поиск по терминам">
+          <span id="searchCount" class="search-count"></span>
+        </div>
+        <div class="utility-actions">
+          <label class="toggle-check">
+            <input id="toggleSelfCheck" type="checkbox">
+            <span>Скрыть формулировки</span>
+          </label>
+          <button id="btnResetAsk" class="btn btn-ghost" type="button">Сбросить прогресс</button>
+          <span id="resetConfirmBox" class="confirm-inline" hidden>
+            <span>Сбросить?</span>
+            <button id="btnResetYes" class="btn btn-accent" style="padding:3px 8px;font-size:12px;" type="button">Да</button>
+            <button id="btnResetNo" class="btn" style="padding:3px 8px;font-size:12px;" type="button">Нет</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="catalog-grid">
+        <aside class="list-panel">
+          <div class="list-header">
+            <h2 id="listTopicTitle" class="list-header-title"></h2>
+            <span id="listTopicCount" class="list-header-meta"></span>
+          </div>
+          <ul id="termList" class="term-list"></ul>
+          <div class="list-footer" id="topicNavFooter">
+            <button id="btnPrevTopic" class="btn" type="button">← Пред. тема</button>
+            <button id="btnNextTopic" class="btn" type="button">След. тема →</button>
+          </div>
+        </aside>
+
+        <article id="detailPanel" class="detail-panel" aria-live="polite">
+          <div class="detail-top">
+            <div class="detail-kicker">
+              <button id="btnMobileClose" class="btn mobile-close-btn" type="button">← К списку</button>
+              <span id="detailIndex"></span>
+              <span id="detailKind" class="kind-badge"></span>
+            </div>
+            <button id="btnToggleLearned" class="btn" type="button">Отметить изученным</button>
+          </div>
+          <div class="detail-body">
+            <h2 id="detailTitle" class="detail-title"></h2>
+
+            <div id="veilBox" class="hidden-veil" hidden>
+              <p>Режим самопроверки: попробуйте вспомнить формулировку и формулу самостоятельно.</p>
+              <button id="btnRevealCard" class="btn btn-primary" type="button">Показать формулировку</button>
+            </div>
+
+            <div id="detailContent">
+              <p class="section-label">Формулировка</p>
+              <div id="detailDef" class="definition-box"></div>
+
+              <div id="detailFormulaWrap" class="formula-block" hidden>
+                <p class="section-label">Формула / соотношение</p>
+                <div id="detailFormula" class="formula-expr"></div>
+                <div id="detailFormulaNote" class="formula-note"></div>
+              </div>
+
+              <div id="detailExampleWrap" class="example-block" hidden>
+                <p class="section-label">Пример</p>
+                <div id="detailExample"></div>
+              </div>
+            </div>
+          </div>
+          <div class="detail-footer">
+            <div class="detail-nav-group">
+              <button id="btnPrevTerm" class="btn" type="button">← Предыдущий</button>
+              <button id="btnNextTerm" class="btn" type="button">Следующий →</button>
+            </div>
+            <button id="btnGoTopicTest" class="btn btn-accent" type="button">Тест по этой теме</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TEST VIEW -->
+    <section id="viewTest" class="view" hidden>
+      <!-- Setup Screen -->
+      <div id="testSetup" class="test-setup-card">
+        <div class="panel-head">
+          <h2>Проверка знаний</h2>
+          <span class="kind-badge">Банк: 24 вопроса</span>
+        </div>
+        <div class="panel-body">
+          <div class="setup-grid">
+            <div class="setup-box">
+              <h3>Объём тестирования</h3>
+              <select id="testScopeSelect" class="scope-select" aria-label="Выбор объёма теста"></select>
+              <p class="test-hint">Полный тест охватывает все 6 тем (24 вопроса). Можно также пройти экспресс-проверку по отдельной теме (4 вопроса).</p>
+            </div>
+            <div class="setup-box">
+              <h3>Параметры запуска</h3>
+              <div class="checkbox-stack">
+                <label class="toggle-check">
+                  <input id="chkShuffleQ" type="checkbox" checked>
+                  <span>Перемешать порядок вопросов</span>
+                </label>
+                <label class="toggle-check">
+                  <input id="chkShuffleA" type="checkbox" checked>
+                  <span>Перемешать варианты ответов</span>
+                </label>
+              </div>
+              <p class="test-hint">Во время теста работают клавиши <strong>1–4</strong> для выбора варианта и <strong>Enter</strong> для перехода дальше.</p>
+            </div>
+          </div>
+          <button id="btnStartTest" class="btn btn-accent" type="button">Начать тестирование</button>
+        </div>
+      </div>
+
+      <!-- Running Screen -->
+      <div id="testRun" class="test-run-card" hidden>
+        <div class="panel-head">
+          <h2 id="testRunHeading">Вопрос 1 из 24</h2>
+          <button id="btnAbortTest" class="btn btn-ghost" type="button">Выйти к настройкам</button>
+        </div>
+        <div id="qMatrix" class="q-matrix" aria-label="Навигация по вопросам"></div>
+        <div class="panel-body">
+          <div id="qTopicTag" class="q-topic-tag"></div>
+          <h3 id="qText" class="q-text"></h3>
+          <div id="qOptions" class="options-list"></div>
+        </div>
+        <div class="test-run-footer">
+          <div class="detail-nav-group">
+            <button id="btnPrevQ" class="btn" type="button">← Назад</button>
+            <button id="btnNextQ" class="btn btn-primary" type="button">Далее →</button>
+          </div>
+          <button id="btnFinishTest" class="btn btn-accent" type="button">Завершить и проверить</button>
+        </div>
+      </div>
+
+      <!-- Results Protocol -->
+      <div id="testResults" class="test-result-card" hidden>
+        <div class="panel-head">
+          <h2>Протокол проверки знаний</h2>
+          <button id="btnRestartTest" class="btn btn-primary" type="button">Пройти снова</button>
+        </div>
+        <div class="panel-body">
+          <div class="score-banner">
+            <div class="metric-card">
+              <div class="metric-label">Верных ответов</div>
+              <div id="resCorrect" class="metric-value">0 / 24</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Процент выполнения</div>
+              <div id="resPercent" class="metric-value">0%</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Итоговая оценка</div>
+              <div id="resGrade" class="metric-value">—</div>
+            </div>
+          </div>
+
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Тема</th>
+                <th style="text-align:right;">Результат</th>
+                <th style="text-align:right;">Доля</th>
+              </tr>
+            </thead>
+            <tbody id="resTopicStats"></tbody>
+          </table>
+
+          <div class="review-controls">
+            <span class="section-label" style="margin:0;">Разбор ответов</span>
+            <div class="filter-pills" role="group" aria-label="Фильтр разбора">
+              <button class="filter-pill active" data-filter="all" type="button">Все</button>
+              <button class="filter-pill" data-filter="wrong" type="button">Только ошибки</button>
+              <button class="filter-pill" data-filter="right" type="button">Верные</button>
+            </div>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'alovt_cardcatalog_v1';
+
+      const TOPICS = [
+        { id: 1, short: 'Системы счисления', title: 'Тема 1. Системы счисления и перевод чисел' },
+        { id: 2, short: 'Целые числа в ЭВМ', title: 'Тема 2. Представление целых чисел в ЭВМ' },
+        { id: 3, short: 'Плавающая запятая', title: 'Тема 3. Представление чисел с плавающей запятой' },
+        { id: 4, short: 'Булева алгебра', title: 'Тема 4. Булева алгебра и логические функции' },
+        { id: 5, short: 'Минимизация и КС', title: 'Тема 5. Минимизация и комбинационные схемы' },
+        { id: 6, short: 'Триггеры и автоматы', title: 'Тема 6. Последовательностные схемы и цифровые узлы' }
+      ];
+
+      const TERMS = [
+        // Тема 1
+        {
+          id: '1.1', topicId: 1, kind: 'Определение и формула',
+          name: 'Позиционная система счисления',
+          def: 'Способ записи чисел, при котором количественный вклад (вес) каждой цифры определяется не только её начертанием, но и позицией (разрядом), занимаемой этой цифрой в записи числа.',
+          formula: 'N<sub>q</sub> = ∑<sub>i = −m</sub><sup>n−1</sup> a<sub>i</sub> · q<sup>i</sup>',
+          formulaNote: 'q — основание системы счисления; aᵢ ∈ {0, 1, …, q − 1} — цифра в i-м разряде; n — число целых разрядов, m — число дробных.',
+          example: '<code>101,1₂ = 1·2² + 0·2¹ + 1·2⁰ + 1·2⁻¹ = 4 + 0 + 1 + 0,5 = 5,5₁₀</code>'
+        },
+        {
+          id: '1.2', topicId: 1, kind: 'Определение',
+          name: 'Основание системы счисления',
+          def: 'Натуральное число q ≥ 2, равное количеству различных символов (цифр) в алфавите позиционной системы счисления и показывающее, во сколько раз вес старшего соседнего разряда больше веса младшего.',
+          formula: 'q ∈ {2, 8, 10, 16}; &nbsp; вес разряда i = q<sup>i</sup>',
+          formulaNote: 'В вычислительной технике базовыми являются двоичная (q = 2), восьмеричная (q = 8) и шестнадцатеричная (q = 16) системы.',
+          example: 'В шестнадцатеричной системе (q = 16) используется 16 цифр: <code>0–9</code> и <code>A–F</code> (значения 10–15).'
+        },
+        {
+          id: '1.3', topicId: 1, kind: 'Метод',
+          name: 'Перевод чисел между системами счисления',
+          def: 'Для перевода целого десятичного числа в систему с основанием q его последовательно делят на q, записывая остатки в обратном порядке. Для перевода правильной дроби её последовательно умножают на q, выделяя целые части произведений в прямом порядке.',
+          formula: 'N = k · q + r &nbsp; (целая часть); &nbsp;&nbsp; f<sub>i+1</sub> = {f<sub>i</sub> · q} &nbsp; (дробная часть)',
+          formulaNote: 'Умножение дробной части продолжают до получения нуля либо до достижения требуемой точности.',
+          example: '<code>13₁₀ → 13/2=6 (ост.1), 6/2=3 (0), 3/2=1 (1), 1/2=0 (1) ⇒ 1101₂</code>; <code>0,625₁₀ = 0,101₂</code>.'
+        },
+        {
+          id: '1.4', topicId: 1, kind: 'Правило',
+          name: 'Связь двоичной, восьмеричной и шестнадцатеричной систем',
+          def: 'Поскольку 8 = 2³ и 16 = 2⁴, перевод между двоичной и восьмеричной (шестнадцатеричной) системами выполняется прямой группировкой двоичных разрядов от запятой влево и вправо по три бита (триады) или по четыре бита (тетрады) с дополнением крайних групп нулями.',
+          formula: '1 цифра<sub>8</sub> ⇔ 3 бита (триада); &nbsp;&nbsp; 1 цифра<sub>16</sub> ⇔ 4 бита (тетрада)',
+          formulaNote: 'Прямая замена исключает промежуточный перевод через десятичную систему.',
+          example: '<code>1101 1010₂ = DA₁₆</code>; <code>011 011 010₂ = 332₈</code>.'
+        },
+        {
+          id: '1.5', topicId: 1, kind: 'Кодирование',
+          name: 'Двоично-десятичный код (BCD 8421)',
+          def: 'Способ представления десятичных чисел, при котором каждая десятичная цифра от 0 до 9 кодируется отдельно четырёхразрядным двоичным числом (тетрадой) с весами разрядов 8, 4, 2, 1. Комбинации 1010–1111 являются запрещёнными.',
+          formula: 'd<sub>10</sub> ∈ [0..9] → (b<sub>3</sub>b<sub>2</sub>b<sub>1</sub>b<sub>0</sub>)<sub>BCD</sub>, &nbsp; d = 8b<sub>3</sub> + 4b<sub>2</sub> + 2b<sub>1</sub> + b<sub>0</sub>',
+          formulaNote: 'Применяется в цифровых индикаторах, часах реального времени и финансовых вычислениях без погрешности округления десятичных дробей.',
+          example: 'Число <code>59₁₀</code> в коде BCD 8421 записывается как <code>0101 1001</code> (8 бит).'
+        },
+        {
+          id: '1.6', topicId: 1, kind: 'Кодирование и формула',
+          name: 'Код Грея (рефлексный код)',
+          def: 'Двоичный код, в котором любые два соседних кодовых слова (представляющих числа N и N + 1) отличаются значением ровно в одном разряде. Исключает сбои переходных процессов при считывании показаний датчиков и используется для индексации осей карт Карно.',
+          formula: 'G<sub>n−1</sub> = B<sub>n−1</sub>; &nbsp;&nbsp; G<sub>i</sub> = B<sub>i+1</sub> ⊕ B<sub>i</sub> &nbsp; (i = n−2, …, 0)',
+          formulaNote: 'В компактной битовой записи: G = B ⊕ (B ≫ 1), где ⊕ — побитовое исключающее ИЛИ.',
+          example: 'Для <code>B = 1011₂</code>: <code>1011 ⊕ 0101 = 1110</code> (код Грея).'
+        },
+
+        // Тема 2
+        {
+          id: '2.1', topicId: 2, kind: 'Определение',
+          name: 'Прямой код',
+          def: 'Форма представления целых чисел со знаком в n-разрядной сетке, при которой старший (знаковый) разряд равен 0 для положительных чисел и 1 для отрицательных, а остальные n − 1 разрядов содержат двоичный модуль числа.',
+          formula: 'Диапазон: [−(2<sup>n−1</sup> − 1); &nbsp; +(2<sup>n−1</sup> − 1)]',
+          formulaNote: 'Недостатки: двойственное представление нуля (+0 = 00…0 и −0 = 10…0) и необходимость отдельной схемы вычитания.',
+          example: 'В 8 битах: <code>+25 = 00011001</code>, <code>−25 = 10011001</code>.'
+        },
+        {
+          id: '2.2', topicId: 2, kind: 'Определение и формула',
+          name: 'Обратный код',
+          def: 'Представление чисел со знаком, совпадающее с прямым кодом для положительных чисел, а для отрицательных получаемое поразрядной инверсией всех значащих битов модуля (при сохранении знакового бита равным 1).',
+          formula: '[−|X|]<sub>обр</sub> = (2<sup>n</sup> − 1) − |X|',
+          formulaNote: 'При сложении в обратном коде перенос из старшего разряда прибавляется к младшему разряду (циклический перенос). Сохраняются два нуля: 00…0 и 11…1.',
+          example: 'В 8 битах для <code>−25</code>: прямой <code>10011001</code> → обратный <code>11100110</code>.'
+        },
+        {
+          id: '2.3', topicId: 2, kind: 'Определение и формула',
+          name: 'Дополнительный код',
+          def: 'Основной способ представления целых чисел со знаком в современных процессорах. Для положительных чисел совпадает с прямым кодом, для отрицательных образуется добавлением единицы к младшему разряду обратного кода. Имеет единственное представление нуля.',
+          formula: '[−|X|]<sub>доп</sub> = 2<sup>n</sup> − |X| = [−|X|]<sub>обр</sub> + 1; &nbsp; диапазон: [−2<sup>n−1</sup>; &nbsp; 2<sup>n−1</sup> − 1]',
+          formulaNote: 'Вес знакового разряда в дополнительном коде равен −2ⁿ⁻¹.',
+          example: 'В 8 битах диапазон <code>[−128; +127]</code>. Для <code>−13</code>: <code>~00001101 + 1 = 11110010 + 1 = 11110011</code>.'
+        },
+        {
+          id: '2.4', topicId: 2, kind: 'Алгоритм',
+          name: 'Сложение и вычитание в дополнительном коде',
+          def: 'Операция вычитания X − Y сводится к алгебраическому сложению [X]доп + [−Y]доп по модулю 2ⁿ. Знаковые разряды участвуют в сложении наравне с цифровыми, а перенос, выходящий за пределы n-разрядной сетки, отбрасывается.',
+          formula: '[X − Y]<sub>доп</sub> = ([X]<sub>доп</sub> + [−Y]<sub>доп</sub>) mod 2<sup>n</sup>',
+          formulaNote: 'Позволяет реализовать в АЛУ единый сумматор для сложения и вычитания чисел любых знаков.',
+          example: 'В 8 битах <code>5 − 8 = 00000101 + 11111000 = 11111101</code> (что равно <code>−3</code>).'
+        },
+        {
+          id: '2.5', topicId: 2, kind: 'Формула',
+          name: 'Модифицированный код и контроль переполнения',
+          def: 'Переполнение разрядной сетки возникает, когда результат операции над знаковыми числами выходит за пределы представимого диапазона. В аппаратуре оно фиксируется флагом OF как несовпадение переноса в знаковый разряд и переноса из него (либо по различию двух знаковых битов в модифицированном коде: 01 или 10).',
+          formula: 'OF = C<sub>n−1</sub> ⊕ C<sub>n</sub>',
+          formulaNote: 'Cₙ₋₁ — перенос из старшего числового разряда в знаковый; Cₙ — перенос из знакового разряда наружу.',
+          example: 'В 8 битах <code>+100 + 50</code>: <code>01100100 + 00110010 = 10010110</code>; <code>C₇ = 1, C₈ = 0 ⇒ OF = 1</code> (переполнение).'
+        },
+        {
+          id: '2.6', topicId: 2, kind: 'Операция',
+          name: 'Арифметический и логический сдвиги',
+          def: 'Логический сдвиг перемещает все биты слова влево или вправо, заполняя освободившиеся позиции нулями (для беззнаковых данных). Арифметический сдвиг вправо сохраняет значение старшего знакового бита, копируя его в освобождающийся разряд, что соответствует делению знакового числа на 2ᵏ с округлением к −∞.',
+          formula: 'X ≪ k ⇔ X · 2<sup>k</sup>; &nbsp;&nbsp; X ≫<sub>арифм</sub> k ⇔ ⌊<span class="frac"><span class="num">X</span><span class="den">2<sup>k</sup></span></span>⌋',
+          formulaNote: 'Арифметический сдвиг влево требует контроля переполнения, если изменяется знаковый бит.',
+          example: '<code>−8 = 11111000</code> → арифметический сдвиг вправо на 1: <code>11111100 = −4</code>.'
+        },
+
+        // Тема 3
+        {
+          id: '3.1', topicId: 3, kind: 'Определение и формула',
+          name: 'Формат числа с плавающей запятой',
+          def: 'Полулогарифмическая форма представления вещественных чисел в ЭВМ, позволяющая охватывать сверхширокий динамический диапазон значений при фиксированном числе разрядов за счёт хранения знака, мантиссы и порядка.',
+          formula: 'X = (−1)<sup>S</sup> · M · q<sup>P</sup>',
+          formulaNote: 'S ∈ {0, 1} — знак; M — мантисса (значащая часть); q — основание системы (в IEEE 754 q = 2); P — целочисленный порядок.',
+          example: '<code>−6,5₁₀ = −110,1₂ = (−1)¹ · 1,101₂ · 2²</code> (S = 1, M = 1,101₂, P = 2).'
+        },
+        {
+          id: '3.2', topicId: 3, kind: 'Определение',
+          name: 'Нормализация мантиссы и скрытая единица',
+          def: 'Приведение ненулевого двоичного числа к виду, при котором целая часть мантиссы равна ровно 1 (1 ≤ M < 2). Поскольку ведущая единица присутствует у всех нормализованных двоичных чисел, в стандарте IEEE 754 она не хранится в памяти (скрытый бит), что даёт один дополнительный бит точности.',
+          formula: 'M = 1,f<sub>1</sub>f<sub>2</sub>…f<sub>p</sub> = 1 + ∑<sub>i=1</sub><sup>p</sup> f<sub>i</sub> · 2<sup>−i</sup>',
+          formulaNote: 'В формате одинарной точности 23 хранимых бита дробной части обеспечивают 24 бита эффективной точности мантиссы.',
+          example: 'Для <code>M = 1,101₂</code> в поле дробной части хранится <code>101000…0</code>.'
+        },
+        {
+          id: '3.3', topicId: 3, kind: 'Формула',
+          name: 'Смещённый порядок (характеристика)',
+          def: 'Представление порядка числа со знаком в виде беззнакового целого числа E путём прибавления постоянной константы смещения B. Упрощает аппаратное сравнение чисел с плавающей запятой (их можно сравнивать побитно как целые).',
+          formula: 'E = P + B, &nbsp;&nbsp; где B = 2<sup>k−1</sup> − 1',
+          formulaNote: 'k — число бит поля порядка. Для binary32 (k = 8): B = 127; для binary64 (k = 11): B = 1023.',
+          example: 'При <code>P = −3</code> в binary32: <code>E = −3 + 127 = 124 = 01111100₂</code>.'
+        },
+        {
+          id: '3.4', topicId: 3, kind: 'Стандарт',
+          name: 'Стандарт IEEE 754 (binary32 и binary64)',
+          def: 'Международный стандарт двоичной арифметики с плавающей запятой. Определяет форматы одинарной точности binary32 (32 бита: 1 бит знака, 8 бит порядка, 23 бита мантиссы) и двойной точности binary64 (64 бита: 1 + 11 + 52 бита), а также правила округления и исключений.',
+          formula: 'binary32: [1 | 8 | 23] = 32 бита; &nbsp;&nbsp; binary64: [1 | 11 | 52] = 64 бита',
+          formulaNote: 'Обычные нормализованные порядки: P ∈ [−126; +127] для binary32 и P ∈ [−1022; +1023] для binary64.',
+          example: '<code>+1,0</code> в binary32: <code>0 | 01111111 | 000…000</code> (<code>0x3F800000</code>).'
+        },
+        {
+          id: '3.5', topicId: 3, kind: 'Классификация',
+          name: 'Особые значения стандарта IEEE 754',
+          def: 'Крайние коды поля порядка (все нули E = 0 и все единицы E = Eₘₐₓ) зарезервированы для представления нуля, денормализованных (субнормальных) чисел вблизи нуля, бесконечности и нечислового результата NaN.',
+          formula: 'E=0, f=0 → ±0; &nbsp; E=0, f≠0 → субнормальное; &nbsp; E=E<sub>max</sub>, f=0 → ±∞; &nbsp; E=E<sub>max</sub>, f≠0 → NaN',
+          formulaNote: 'Денормализованные числа обеспечивают постепенную потерю значимости (gradual underflow) без резкого обнуления.',
+          example: 'Деление <code>1,0 / 0,0</code> даёт <code>+∞</code>; операции <code>0,0 / 0,0</code> и <code>∞ − ∞</code> возвращают <code>NaN</code>.'
+        },
+        {
+          id: '3.6', topicId: 3, kind: 'Алгоритм',
+          name: 'Сложение и вычитание чисел с плавающей запятой',
+          def: 'Выполняется в четыре этапа: 1) вычисление разности порядков и выравнивание порядков (сдвиг мантиссы меньшего по модулю числа вправо); 2) сложение или вычитание мантисс; 3) нормализация полученной мантиссы с коррекцией порядка; 4) округление и проверка переполнения/исчезновения порядка.',
+          formula: 'M<sub>1</sub>·2<sup>P<sub>1</sub></sup> ± M<sub>2</sub>·2<sup>P<sub>2</sub></sup> = (M<sub>1</sub> ± M<sub>2</sub>·2<sup>−(P<sub>1</sub>−P<sub>2</sub>)</sup>) · 2<sup>P<sub>1</sub></sup> &nbsp; (P<sub>1</sub> ≥ P<sub>2</sub>)',
+          formulaNote: 'При вычитании близких чисел может происходить значительная потеря значащих разрядов (катастрофическое сокращение).',
+          example: '<code>1,1₂·2³ + 1,0₂·2¹ = (1,1₂ + 0,01₂)·2³ = 1,11₂·2³</code>.'
+        },
+
+        // Тема 4
+        {
+          id: '4.1', topicId: 4, kind: 'Определение и формула',
+          name: 'Булева функция и таблица истинности',
+          def: 'Функция f(x₁, …, xₙ), аргументы и значения которой принадлежат двухэлементному множеству {0, 1}. Таблица истинности задаёт функцию полным перечислением её значений на всех 2ⁿ возможных наборах входных переменных.',
+          formula: 'Число наборов = 2<sup>n</sup>; &nbsp;&nbsp; Число всех функций от n переменных = 2<sup>2<sup>n</sup></sup>',
+          formulaNote: 'Для n = 2 существует 16 булевых функций, для n = 3 — 256 функций.',
+          example: 'Вектор значений <code>(0, 0, 0, 1)</code> на наборах <code>00, 01, 10, 11</code> задаёт конъюнкцию <code>x₁ ∧ x₂</code>.'
+        },
+        {
+          id: '4.2', topicId: 4, kind: 'Операции',
+          name: 'Базовые логические операции',
+          def: 'Инверсия (НЕ, ¬A) меняет значение на противоположное; конъюнкция (И, A ∧ B) равна 1 только при A = B = 1; дизъюнкция (ИЛИ, A ∨ B) равна 0 только при A = B = 0; исключающее ИЛИ (XOR, A ⊕ B) равно 1 при несовпадении значений аргументов.',
+          formula: 'A ⊕ B = (<span class="overline">A</span> ∧ B) ∨ (A ∧ <span class="overline">B</span>)',
+          formulaNote: 'Операция XOR также называется сложением по модулю 2 и лежит в основе двоичных сумматоров и схем контроля чётности.',
+          example: 'При <code>A = 1, B = 1</code>: <code>A ∧ B = 1</code>, <code>A ∨ B = 1</code>, <code>A ⊕ B = 0</code>.'
+        },
+        {
+          id: '4.3', topicId: 4, kind: 'Тождества',
+          name: 'Законы де Моргана и основные тождества',
+          def: 'Фундаментальные правила преобразования логических выражений: инверсия конъюнкции равна дизъюнкции инверсий, а инверсия дизъюнкции равна конъюнкции инверсий. Вместе с законами поглощения, склеивания и дистрибутивности применяются для синтеза и упрощения схем.',
+          formula: '<span class="overline">A ∧ B</span> = <span class="overline">A</span> ∨ <span class="overline">B</span>; &nbsp;&nbsp; <span class="overline">A ∨ B</span> = <span class="overline">A</span> ∧ <span class="overline">B</span>',
+          formulaNote: 'Полезные тождества: склеивание (A∧B) ∨ (A∧B̄) = A; поглощение A ∨ (A∧B) = A; закон двойного отрицания ¬(¬A) = A.',
+          example: '<code>¬(X ∨ ¬Y) = ¬X ∧ ¬(¬Y) = ¬X ∧ Y</code>.'
+        },
+        {
+          id: '4.4', topicId: 4, kind: 'Нормальная форма',
+          name: 'СДНФ и минтерм',
+          def: 'Совершенная дизъюнктивная нормальная форма — однозначное представление ненулевой булевой функции в виде дизъюнкции всех минтермов (элементарных конъюнкций всех n переменных), соответствующих строкам таблицы истинности со значением функции 1.',
+          formula: 'f(X) = ⋁<sub>f(σ)=1</sub> (x<sub>1</sub><sup>σ<sub>1</sub></sup> ∧ x<sub>2</sub><sup>σ<sub>2</sub></sup> ∧ … ∧ x<sub>n</sub><sup>σ<sub>n</sub></sup>)',
+          formulaNote: 'В минтерме переменная берётся без отрицания, если σᵢ = 1, и с отрицанием, если σᵢ = 0.',
+          example: 'Для XOR: <code>f = 1</code> на наборах <code>01</code> и <code>10</code> ⇒ СДНФ: <code>¬A·B ∨ A·¬B</code>.'
+        },
+        {
+          id: '4.5', topicId: 4, kind: 'Нормальная форма',
+          name: 'СКНФ и макстерм',
+          def: 'Совершенная конъюнктивная нормальная форма — однозначное представление булевой функции (не равной тождественно 1) в виде конъюнкции всех макстермов (элементарных дизъюнкций всех n переменных), соответствующих строкам таблицы истинности со значением функции 0.',
+          formula: 'f(X) = ⋀<sub>f(σ)=0</sub> (x<sub>1</sub><sup><span class="overline">σ<sub>1</sub></span></sup> ∨ x<sub>2</sub><sup><span class="overline">σ<sub>2</sub></span></sup> ∨ … ∨ x<sub>n</sub><sup><span class="overline">σ<sub>n</sub></span></sup>)',
+          formulaNote: 'В макстерме переменная входит без отрицания, если σᵢ = 0, и с отрицанием, если σᵢ = 1.',
+          example: 'Для XOR: <code>f = 0</code> на наборах <code>00</code> и <code>11</code> ⇒ СКНФ: <code>(A ∨ B) ∧ (¬A ∨ ¬B)</code>.'
+        },
+        {
+          id: '4.6', topicId: 4, kind: 'Теорема и базисы',
+          name: 'Функциональная полнота и универсальные базисы',
+          def: 'Система булевых функций называется функционально полной (базисом), если через суперпозицию её элементов можно выразить любую булеву функцию. По теореме Поста система полна тогда и только тогда, когда она не принадлежит целиком ни к одному из пяти замкнутых классов: T₀, T₁, S, M, L.',
+          formula: 'A | B = <span class="overline">A ∧ B</span> (И-НЕ); &nbsp;&nbsp; A ↓ B = <span class="overline">A ∨ B</span> (ИЛИ-НЕ)',
+          formulaNote: 'Штрих Шеффера (И-НЕ) и стрелка Пирса (ИЛИ-НЕ) образуют одноэлементные полные базисы, что упрощает производство микросхем.',
+          example: 'Через И-НЕ: <code>¬A = A | A</code>; <code>A ∧ B = (A | B) | (A | B)</code>.'
+        },
+
+        // Тема 5
+        {
+          id: '5.1', topicId: 5, kind: 'Метод',
+          name: 'Карта Карно (диаграмма Вейча — Карно)',
+          def: 'Графический метод минимизации булевых функций (обычно до 4–6 переменных). Строки и столбцы таблицы пронумерованы в коде Грея так, чтобы любые геометрически соседние клетки (включая противоположные края) отличались значением ровно одной переменной и могли объединяться в прямоугольные группы по 2ᵏ клеток.',
+          formula: 'Размер контура = 2<sup>k</sup> клеток (1, 2, 4, 8, …); &nbsp; исключается k переменных',
+          formulaNote: 'Чем крупнее охватывающий контур и чем меньше число контуров покрывают все единицы функции, тем проще минимальная ДНФ.',
+          example: 'Объединение 4 соседних единиц в карте от 4 переменных оставляет в конъюнкции <code>4 − 2 = 2</code> переменные.'
+        },
+        {
+          id: '5.2', topicId: 5, kind: 'Метод',
+          name: 'Метод Квайна — Мак-Класки',
+          def: 'Таблично-алгоритмический метод нахождения минимальной ДНФ, пригодный для программной реализации при большом числе переменных. Состоит из двух этапов: попарное склеивание минтермов по весам (числу единиц) для получения всех простых импликант и построение импликантной таблицы покрытий с выделением ядра.',
+          formula: 'AB ∨ A<span class="overline">B</span> = A &nbsp; (элементарное склеивание соседних наборов)',
+          formulaNote: 'Ядровые импликанты — те, которые единственными покрывают хотя бы один минтерм исходной функции; они обязательно входят в МДНФ.',
+          example: 'Наборы <code>0101</code> и <code>0111</code> различаются в 1 бите и склеиваются в импликанту <code>01–1</code> (<code>¬x₁·x₂·x₄</code>).'
+        },
+        {
+          id: '5.3', topicId: 5, kind: 'Узел и формула',
+          name: 'Полусумматор и полный одноразрядный сумматор',
+          def: 'Полусумматор складывает два одноразрядных двоичных числа A и B без учёта входного переноса. Полный одноразрядный сумматор (FA) складывает биты A, B и перенос из младшего разряда Cᵢₙ, формируя бит суммы S и выходной перенос Cₒᵤₜ.',
+          formula: 'S = A ⊕ B ⊕ C<sub>in</sub>; &nbsp;&nbsp; C<sub>out</sub> = (A ∧ B) ∨ (C<sub>in</sub> ∧ (A ⊕ B))',
+          formulaNote: 'Для полусумматора Cᵢₙ = 0: S = A ⊕ B, Cₒᵤₜ = A ∧ B.',
+          example: 'При <code>A = 1, B = 1, Cᵢₙ = 1</code>: <code>S = 1</code>, <code>Cₒᵤₜ = 1</code> (сумма <code>11₂ = 3₁₀</code>).'
+        },
+        {
+          id: '5.4', topicId: 5, kind: 'Схема и формула',
+          name: 'Многоразрядный сумматор с ускоренным переносом (CLA)',
+          def: 'В сумматоре с последовательным переносом время сложения растёт линейно с разрядностью n. Сумматор с ускоренным (параллельным) переносом вычисляет переносы заранее с помощью сигналов генерации Gᵢ и распространения Pᵢ, сокращая задержку до логарифмической.',
+          formula: 'G<sub>i</sub> = A<sub>i</sub> ∧ B<sub>i</sub>; &nbsp; P<sub>i</sub> = A<sub>i</sub> ⊕ B<sub>i</sub>; &nbsp; C<sub>i+1</sub> = G<sub>i</sub> ∨ (P<sub>i</sub> ∧ C<sub>i</sub>)',
+          formulaNote: 'Развёртывая рекурсию: C₂ = G₁ ∨ P₁G₀ ∨ P₁P₀C₀ — перенос вычисляется за 2 уровня логики.',
+          example: 'В 4-разрядной секции CLA все четыре переноса формируются параллельно, не ожидая цепочки от младшего бита.'
+        },
+        {
+          id: '5.5', topicId: 5, kind: 'Комбинационный узел',
+          name: 'Мультиплексор (MUX) и демультиплексор (DEMUX)',
+          def: 'Мультиплексор — комбинационная схема, передающая на один выход сигнал с одного из N информационных входов, номер которого задан двоичным кодом на k адресных входах. Демультиплексор выполняет обратную функцию: направляет сигнал с одного входа на выбранный выход.',
+          formula: 'N = 2<sup>k</sup> &nbsp; (при k адресных линиях); &nbsp;&nbsp; Y = ⋁<sub>i=0</sub><sup>2<sup>k</sup>−1</sup> D<sub>i</sub> · m<sub>i</sub>(A)',
+          formulaNote: 'Мультиплексор может использоваться как универсальный логический элемент для реализации любой булевой функции.',
+          example: 'Мультиплексор <code>8→1</code> имеет 8 информационных входов D₀–D₇ и <code>k = 3</code> адресных входа A₂A₁A₀.'
+        },
+        {
+          id: '5.6', topicId: 5, kind: 'Комбинационный узел',
+          name: 'Дешифратор (DC) и шифратор (CD)',
+          def: 'Дешифратор преобразует k-разрядный двоичный код на входе в активный сигнал на одном из 2ᵏ выходов (унитарный код), применяясь для адресации ячеек памяти и выбора устройств. Шифратор выполняет обратное преобразование номера активного входа в двоичный код.',
+          formula: 'DC: k входов → 2<sup>k</sup> выходов; &nbsp;&nbsp; CD: 2<sup>k</sup> входов → k выходов',
+          formulaNote: 'В приоритетном шифраторе при одновременной активности нескольких входов кодируется вход с наивысшим приоритетом.',
+          example: 'Дешифратор <code>3→8</code> при входном коде <code>101₂</code> активирует выход <code>Y₅ = 1</code>, остальные равны 0.'
+        },
+
+        // Тема 6
+        {
+          id: '6.1', topicId: 6, kind: 'Элемент памяти',
+          name: 'Триггер и асинхронный RS-триггер',
+          def: 'Триггер — элементарное последовательностное устройство с двумя устойчивыми состояниями (0 и 1), способное хранить 1 бит информации. Асинхронный RS-триггер устанавливается в 1 сигналом S (Set), сбрасывается в 0 сигналом R (Reset), хранит состояние при S = R = 0 и имеет запрещённую комбинацию S = R = 1 (для прямых входов).',
+          formula: 'Q(t+1) = S ∨ (<span class="overline">R</span> ∧ Q(t)), &nbsp;&nbsp; условие: S · R = 0',
+          formulaNote: 'В отличие от комбинационных схем, выход триггера зависит не только от текущих входов, но и от предыдущего состояния Q(t).',
+          example: 'Реализуется на двух перекрёстно соединённых элементах ИЛИ-НЕ (прямые входы) или И-НЕ (инверсные входы).'
+        },
+        {
+          id: '6.2', topicId: 6, kind: 'Элемент памяти',
+          name: 'D-триггер и синхронизация по фронту',
+          def: 'Синхронный триггер задержки (Data), который в момент прихода активного фронта тактового импульса C (CLK) переписывает значение информационного входа D на выход Q и удерживает его неизменным до следующего такта. Не имеет запрещённых комбинаций.',
+          formula: 'Q(t+1) = D &nbsp; (по фронту тактового сигнала CLK)',
+          formulaNote: 'Является основным строительным блоком регистров, конвейерных защёлок и синхронных конечных автоматов.',
+          example: 'При <code>D = 1</code> перед нарастающим фронтом <code>CLK ↑</code> выход принимает значение <code>Q = 1</code>.'
+        },
+        {
+          id: '6.3', topicId: 6, kind: 'Элемент памяти и формула',
+          name: 'JK-триггер и T-триггер',
+          def: 'JK-триггер — универсальный триггер без запрещённой комбинации: при J = K = 0 хранит состояние, при J = 1, K = 0 устанавливает 1, при J = 0, K = 1 сбрасывает в 0, а при J = K = 1 инвертирует текущее состояние. T-триггер (счётный) переключается на противоположное состояние при T = 1.',
+          formula: 'JK: Q(t+1) = J<span class="overline">Q</span> ∨ <span class="overline">K</span>Q; &nbsp;&nbsp; T: Q(t+1) = T ⊕ Q',
+          formulaNote: 'T-триггер легко получить из JK-триггера, объединив входы J = K = T, либо из D-триггера при D = Q̄ (делитель частоты на 2).',
+          example: 'Подача импульсов на T-триггер с <code>T = 1</code> делит частоту тактового сигнала ровно в 2 раза.'
+        },
+        {
+          id: '6.4', topicId: 6, kind: 'Цифровой узел',
+          name: 'Регистры (параллельные и сдвиговые)',
+          def: 'Функциональный узел на группе из n однотипных триггеров (обычно D-триггеров), предназначенный для хранения n-разрядного машинного слова и выполнения над ним операций приёма, выдачи и поразрядного сдвига.',
+          formula: 'Классификация по вводу/выводу: SISO, SIPO, PISO, PIPO',
+          formulaNote: 'S — последовательный (Serial), P — параллельный (Parallel), I — ввод (In), O — вывод (Out).',
+          example: 'Сдвиговый регистр <code>SIPO</code> принимает последовательный поток бит по одной линии и выдаёт готовый байт параллельно.'
+        },
+        {
+          id: '6.5', topicId: 6, kind: 'Цифровой узел',
+          name: 'Двоичные счётчики',
+          def: 'Последовательностное устройство, подсчитывающее число поступивших входных импульсов и фиксирующее результат в виде двоичного кода. В асинхронных счётчиках выход предыдущего триггера тактирует следующий; в синхронных все триггеры тактируются общим импульсом одновременно.',
+          formula: 'Коэффициент пересчёта: K<sub>сч</sub> ≤ 2<sup>n</sup>',
+          formulaNote: 'При достижении максимального состояния счётчик переполняется, формирует сигнал переноса и возвращается в 0.',
+          example: 'Синхронный 4-разрядный двоичный счётчик имеет <code>Kсч = 2⁴ = 16</code> состояний (от <code>0000</code> до <code>1111</code>).'
+        },
+        {
+          id: '6.6', topicId: 6, kind: 'Модель',
+          name: 'Конечный автомат (автоматы Мили и Мура)',
+          def: 'Математическая модель управляющего цифрового устройства с конечным числом внутренних состояний, переходами между ними и выходными сигналами. В автомате Мура выход определяется исключительно текущим состоянием; в автомате Мили выход зависит одновременно от текущего состояния и входных сигналов.',
+          formula: 'Мур: y(t) = λ(s(t)); &nbsp;&nbsp; Мили: y(t) = λ(s(t), x(t)); &nbsp;&nbsp; s(t+1) = δ(s(t), x(t))',
+          formulaNote: 'Автомат Мили обычно требует меньше состояний, но его выход реагирует на вход асинхронно внутри такта; автомат Мура устойчивее к помехам.',
+          example: 'Устройство управления процессора (CU) проектируется как синхронный конечный автомат.'
+        }
+      ];
+
+      const QUESTIONS = [
+        // Тема 1 (4 вопроса)
+        {
+          id: 1, topicId: 1,
+          q: 'Чему равно двоичное число 101101₂ в десятичной системе счисления?',
+          options: ['45', '43', '53', '37'],
+          correct: 0,
+          exp: '1·2⁵ + 0·2⁴ + 1·2³ + 1·2² + 0·2¹ + 1·2⁰ = 32 + 8 + 4 + 1 = 45₁₀.'
+        },
+        {
+          id: 2, topicId: 1,
+          q: 'Как записывается двоичное число 11011100₂ в шестнадцатеричной системе счисления?',
+          options: ['DC₁₆', 'CD₁₆', 'BC₁₆', 'EC₁₆'],
+          correct: 0,
+          exp: 'Разбиваем на тетрады: 1101₂ = 13₁₀ = D₁₆ и 1100₂ = 12₁₀ = C₁₆. Итог: DC₁₆.'
+        },
+        {
+          id: 3, topicId: 1,
+          q: 'Чему равно десятичное число 57₁₀ в восьмеричной системе счисления?',
+          options: ['71₈', '67₈', '73₈', '61₈'],
+          correct: 0,
+          exp: '57 = 7 · 8 + 1, остатки в обратном порядке дают 71₈.'
+        },
+        {
+          id: 4, topicId: 1,
+          q: 'Какому коду Грея соответствует четырёхразрядное двоичное число 1011₂?',
+          options: ['1110', '1100', '1001', '1111'],
+          correct: 0,
+          exp: 'По формуле G = B ⊕ (B ≫ 1): 1011 ⊕ 0101 = 1110.'
+        },
+
+        // Тема 2 (4 вопроса)
+        {
+          id: 5, topicId: 2,
+          q: 'Каков диапазон представимых целых чисел со знаком в 8-разрядном дополнительном коде?',
+          options: ['от −128 до +127', 'от −127 до +127', 'от −128 до +128', 'от 0 до 255'],
+          correct: 0,
+          exp: 'Для n-битного дополнительного кода диапазон равен [−2ⁿ⁻¹; 2ⁿ⁻¹ − 1], при n = 8 это [−128; +127].'
+        },
+        {
+          id: 6, topicId: 2,
+          q: 'Как представляется число −13₁₀ в 8-разрядном дополнительном коде?',
+          options: ['11110011', '10001101', '11110010', '11101101'],
+          correct: 0,
+          exp: '+13 = 00001101 → обратный код 11110010 → прибавляем 1: 11110011.'
+        },
+        {
+          id: 7, topicId: 2,
+          q: 'Сколько вариантов представления числа 0 существует в дополнительном коде?',
+          options: ['Один (все разряды равны 0)', 'Два (+0 и −0)', 'Зависит от разрядности сетки', 'Ноль не представим в дополнительном коде'],
+          correct: 0,
+          exp: 'Единственное представление нуля (00…0) — одно из главных преимуществ дополнительного кода перед прямым и обратным.'
+        },
+        {
+          id: 8, topicId: 2,
+          q: 'Как выполняется арифметический сдвиг вправо для отрицательного числа в дополнительном коде?',
+          options: [
+            'В освобождающийся старший разряд копируется знаковый бит (1)',
+            'В освобождающийся старший разряд всегда записывается 0',
+            'Старший бит переносится в младший циклически',
+            'Знаковый бит инвертируется на каждом шаге сдвига'
+          ],
+          correct: 0,
+          exp: 'Арифметический сдвиг вправо сохраняет знак числа, дублируя старший бит, что соответствует делению на 2.'
+        },
+
+        // Тема 3 (4 вопроса)
+        {
+          id: 9, topicId: 3,
+          q: 'Как распределены разряды (знак / порядок / мантисса) в формате одинарной точности IEEE 754 (binary32)?',
+          options: ['1 / 8 / 23', '1 / 11 / 52', '1 / 7 / 24', '2 / 8 / 22'],
+          correct: 0,
+          exp: 'В 32-разрядном формате binary32 выделяется 1 бит под знак, 8 бит под смещённый порядок и 23 бита под дробную часть мантиссы.'
+        },
+        {
+          id: 10, topicId: 3,
+          q: 'Чему равна константа смещения порядка B в формате IEEE 754 binary32?',
+          options: ['127', '128', '255', '1023'],
+          correct: 0,
+          exp: 'При k = 8 разрядах порядка смещение равно B = 2⁸⁻¹ − 1 = 127 (1023 относится к binary64).'
+        },
+        {
+          id: 11, topicId: 3,
+          q: 'Что кодирует комбинация IEEE 754, у которой все биты поля порядка равны 1, а поле мантиссы отлично от нуля?',
+          options: ['Нечисловое значение NaN', 'Положительную или отрицательную бесконечность (±∞)', 'Денормализованное число', 'Машинный нуль (±0)'],
+          correct: 0,
+          exp: 'При E = Eₘₐₓ и нулевой мантиссе кодируется ±∞, а при ненулевой мантиссе — NaN (Not a Number).'
+        },
+        {
+          id: 12, topicId: 3,
+          q: 'Какое действие выполняется первым при сложении двух нормализованных чисел с плавающей запятой с разными порядками?',
+          options: [
+            'Выравнивание порядков путём сдвига мантиссы числа с меньшим порядком вправо',
+            'Непосредственное сложение мантисс с последующим сложением порядков',
+            'Умножение меньшей мантиссы на основание системы счисления',
+            'Перевод обоих чисел в дополнительный код без изменения порядков'
+          ],
+          correct: 0,
+          exp: 'Складывать мантиссы можно только при одинаковых порядках; порядок меньшего числа доводят до большего сдвигом его мантиссы вправо.'
+        },
+
+        // Тема 4 (4 вопроса)
+        {
+          id: 13, topicId: 4,
+          q: 'Сколько различных булевых функций существует от n = 3 переменных?',
+          options: ['256', '8', '16', '64'],
+          correct: 0,
+          exp: 'Число наборов равно 2³ = 8, а число различных булевых функций равно 2^(2³) = 2⁸ = 256.'
+        },
+        {
+          id: 14, topicId: 4,
+          q: 'Какому выражению по закону де Моргана тождественно равно отрицание конъюнкции ¬(A ∧ B)?',
+          options: ['¬A ∨ ¬B', '¬A ∧ ¬B', 'A ∨ B', '¬A ⊕ ¬B'],
+          correct: 0,
+          exp: 'По первому закону де Моргана инверсия конъюнкции равна дизъюнкции инверсий: ¬(A ∧ B) = ¬A ∨ ¬B.'
+        },
+        {
+          id: 15, topicId: 4,
+          q: 'Чему равно значение операции «исключающее ИЛИ» (A ⊕ B) при A = 1 и B = 1?',
+          options: ['0', '1', 'Не определено', 'Равно A ∨ B'],
+          correct: 0,
+          exp: 'Исключающее ИЛИ (сложение по модулю 2) возвращает 1 только при различных значениях операндов; 1 ⊕ 1 = 0.'
+        },
+        {
+          id: 16, topicId: 4,
+          q: 'Какая одна логическая операция образует функционально полный базис самостоятельно?',
+          options: ['Штрих Шеффера (И-НЕ)', 'Конъюнкция (И)', 'Дизъюнкция (ИЛИ)', 'Исключающее ИЛИ (XOR)'],
+          correct: 0,
+          exp: 'Через операцию И-НЕ (как и через ИЛИ-НЕ) можно выразить НЕ, И, ИЛИ, а следовательно — любую булеву функцию.'
+        },
+
+        // Тема 5 (4 вопроса)
+        {
+          id: 17, topicId: 5,
+          q: 'Сколькими значениями входных переменных отличаются две соседние клетки в карте Карно?',
+          options: ['Ровно одной переменной', 'Двумя переменными', 'Всеми переменными', 'Зависит от числа строк таблицы'],
+          correct: 0,
+          exp: 'Оси карты Карно кодируются в коде Грея, чтобы геометрически соседние клетки различались ровно в одном разряде (условие склеивания).'
+        },
+        {
+          id: 18, topicId: 5,
+          q: 'Какое количество клеток допускается объединять в один прямоугольный контур при минимизации по карте Карно?',
+          options: ['Только степени двойки (1, 2, 4, 8, …)', 'Любое чётное число клеток', 'Любое число клеток, кратное трём', 'Только 2 или 4 клетки'],
+          correct: 0,
+          exp: 'Объединение 2ᵏ соседних клеток соответствует k-кратному склеиванию и корректно исключает ровно k переменных.'
+        },
+        {
+          id: 19, topicId: 5,
+          q: 'Какие значения примут выход суммы S и выходного переноса Cₒᵤₜ полного одноразрядного сумматора при A = 1, B = 1, Cᵢₙ = 1?',
+          options: ['S = 1, Cₒᵤₜ = 1', 'S = 0, Cₒᵤₜ = 1', 'S = 1, Cₒᵤₜ = 0', 'S = 0, Cₒᵤₜ = 0'],
+          correct: 0,
+          exp: 'Сумма трёх единиц равна 3₁₀ = 11₂: младший бит (сумма) S = 1, старший бит (перенос) Cₒᵤₜ = 1.'
+        },
+        {
+          id: 20, topicId: 5,
+          q: 'Сколько информационных входов способен коммутировать мультиплексор с k = 4 адресными линиями?',
+          options: ['16', '4', '8', '32'],
+          correct: 0,
+          exp: 'Число информационных входов мультиплексора определяется формулой N = 2ᵏ = 2⁴ = 16.'
+        },
+
+        // Тема 6 (4 вопроса)
+        {
+          id: 21, topicId: 6,
+          q: 'Каково характеристическое уравнение синхронного D-триггера?',
+          options: ['Q(t+1) = D', 'Q(t+1) = ¬Q(t)', 'Q(t+1) = D ⊕ Q(t)', 'Q(t+1) = D ∧ Q(t)'],
+          correct: 0,
+          exp: 'По активному фронту тактового сигнала D-триггер переносит состояние входа D непосредственно на выход Q.'
+        },
+        {
+          id: 22, topicId: 6,
+          q: 'Как изменится состояние синхронного JK-триггера по тактовому импульсу при подаче J = 1 и K = 1?',
+          options: [
+            'Инвертируется на противоположное (счётный режим)',
+            'Гарантированно установится в 1',
+            'Останется без изменений',
+            'Перейдёт в запрещённое неопределённое состояние'
+          ],
+          correct: 0,
+          exp: 'Из Q(t+1) = J·¬Q ∨ ¬K·Q при J = K = 1 следует Q(t+1) = ¬Q(t) — режим переключения.'
+        },
+        {
+          id: 23, topicId: 6,
+          q: 'Чему равен максимальный коэффициент пересчёта двоичного счётчика, построенного на n = 4 триггерах?',
+          options: ['16', '8', '4', '15'],
+          correct: 0,
+          exp: 'Четыре триггера образуют 2⁴ = 16 уникальных двоичных состояний (от 0 до 15), поэтому Kсч = 16.'
+        },
+        {
+          id: 24, topicId: 6,
+          q: 'В чём принципиальное отличие конечного автомата Мура от автомата Мили?',
+          options: [
+            'Выходы автомата Мура зависят только от текущего состояния, а у Мили — от состояния и текущих входов',
+            'Автомат Мура не использует тактовый сигнал, а автомат Мили всегда синхронный',
+            'Автомат Мили не имеет внутренних состояний памяти',
+            'Автомат Мура реализуется только на комбинационных схемах без триггеров'
+          ],
+          correct: 0,
+          exp: 'В автомате Мура y(t) = λ(s(t)), тогда как в автомате Мили y(t) = λ(s(t), x(t)).'
+        }
+      ];
+
+      // State
+      const state = {
+        mode: 'catalog',
+        topicId: 1,
+        selectedTermId: '1.1',
+        searchQuery: '',
+        selfCheck: false,
+        revealedIds: new Set(),
+        learnedIds: new Set(),
+        test: null,
+        reviewFilter: 'all'
+      };
+
+      // Load learned progress
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          saved.forEach((id) => state.learnedIds.add(id));
+        }
+      } catch (_) {}
+
+      function saveLearned() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.learnedIds)));
+        } catch (_) {}
+      }
+
+      // DOM refs
+      const el = {
+        btnModeCatalog: document.getElementById('btnModeCatalog'),
+        btnModeTest: document.getElementById('btnModeTest'),
+        learnedText: document.getElementById('learnedText'),
+        learnedBar: document.getElementById('learnedBar'),
+        btnInstallPwa: document.getElementById('btnInstallPwa'),
+        offlineBadge: document.getElementById('offlineBadge'),
+        viewCatalog: document.getElementById('viewCatalog'),
+        viewTest: document.getElementById('viewTest'),
+        topicStrip: document.getElementById('topicStrip'),
+        searchInput: document.getElementById('searchInput'),
+        searchCount: document.getElementById('searchCount'),
+        toggleSelfCheck: document.getElementById('toggleSelfCheck'),
+        btnResetAsk: document.getElementById('btnResetAsk'),
+        resetConfirmBox: document.getElementById('resetConfirmBox'),
+        btnResetYes: document.getElementById('btnResetYes'),
+        btnResetNo: document.getElementById('btnResetNo'),
+        listTopicTitle: document.getElementById('listTopicTitle'),
+        listTopicCount: document.getElementById('listTopicCount'),
+        termList: document.getElementById('termList'),
+        topicNavFooter: document.getElementById('topicNavFooter'),
+        btnPrevTopic: document.getElementById('btnPrevTopic'),
+        btnNextTopic: document.getElementById('btnNextTopic'),
+        detailPanel: document.getElementById('detailPanel'),
+        btnMobileClose: document.getElementById('btnMobileClose'),
+        detailIndex: document.getElementById('detailIndex'),
+        detailKind: document.getElementById('detailKind'),
+        btnToggleLearned: document.getElementById('btnToggleLearned'),
+        detailTitle: document.getElementById('detailTitle'),
+        veilBox: document.getElementById('veilBox'),
+        btnRevealCard: document.getElementById('btnRevealCard'),
+        detailContent: document.getElementById('detailContent'),
+        detailDef: document.getElementById('detailDef'),
+        detailFormulaWrap: document.getElementById('detailFormulaWrap'),
+        detailFormula: document.getElementById('detailFormula'),
+        detailFormulaNote: document.getElementById('detailFormulaNote'),
+        detailExampleWrap: document.getElementById('detailExampleWrap'),
+        detailExample: document.getElementById('detailExample'),
+        btnPrevTerm: document.getElementById('btnPrevTerm'),
+        btnNextTerm: document.getElementById('btnNextTerm'),
+        btnGoTopicTest: document.getElementById('btnGoTopicTest'),
+        testSetup: document.getElementById('testSetup'),
+        testRun: document.getElementById('testRun'),
+        testResults: document.getElementById('testResults'),
+        testScopeSelect: document.getElementById('testScopeSelect'),
+        chkShuffleQ: document.getElementById('chkShuffleQ'),
+        chkShuffleA: document.getElementById('chkShuffleA'),
+        btnStartTest: document.getElementById('btnStartTest'),
+        testRunHeading: document.getElementById('testRunHeading'),
+        btnAbortTest: document.getElementById('btnAbortTest'),
+        qMatrix: document.getElementById('qMatrix'),
+        qTopicTag: document.getElementById('qTopicTag'),
+        qText: document.getElementById('qText'),
+        qOptions: document.getElementById('qOptions'),
+        btnPrevQ: document.getElementById('btnPrevQ'),
+        btnNextQ: document.getElementById('btnNextQ'),
+        btnFinishTest: document.getElementById('btnFinishTest'),
+        btnRestartTest: document.getElementById('btnRestartTest'),
+        resCorrect: document.getElementById('resCorrect'),
+        resPercent: document.getElementById('resPercent'),
+        resGrade: document.getElementById('resGrade'),
+        resTopicStats: document.getElementById('resTopicStats'),
+        reviewList: document.getElementById('reviewList')
+      };
+
+      function getFilteredTerms() {
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) {
+          return TERMS.filter((t) => t.topicId === state.topicId);
+        }
+        return TERMS.filter((t) => {
+          const hay = (t.name + ' ' + t.def + ' ' + t.kind + ' ' + t.id).toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function updateProgressUI() {
+        const total = TERMS.length;
+        const done = state.learnedIds.size;
+        el.learnedText.textContent = 'Изучено: ' + done + ' / ' + total;
+        el.learnedBar.style.width = Math.round((done / total) * 100) + '%';
+      }
+
+      function renderTopics() {
+        el.topicStrip.innerHTML = '';
+        const isSearching = state.searchQuery.trim().length > 0;
+        TOPICS.forEach((topic) => {
+          const topicTerms = TERMS.filter((t) => t.topicId === topic.id);
+          const learnedCount = topicTerms.filter((t) => state.learnedIds.has(t.id)).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'topic-tab' + (!isSearching && state.topicId === topic.id ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(!isSearching && state.topicId === topic.id));
+          btn.innerHTML =
+            '<span class="topic-tab-head"><span>0' + topic.id + '</span><span>' + learnedCount + '/' + topicTerms.length + '</span></span>' +
+            '<span class="topic-tab-name">' + topic.short + '</span>';
+          btn.addEventListener('click', () => {
+            state.searchQuery = '';
+            el.searchInput.value = '';
+            state.topicId = topic.id;
+            const first = TERMS.find((t) => t.topicId === topic.id);
+            if (first) state.selectedTermId = first.id;
+            el.detailPanel.classList.remove('mobile-open');
+            renderCatalog();
+          });
+          el.topicStrip.appendChild(btn);
+        });
+      }
+
+      function renderTermList(list) {
+        const isSearching = state.searchQuery.trim().length > 0;
+        const currentTopic = TOPICS.find((t) => t.id === state.topicId);
+
+        if (isSearching) {
+          el.listTopicTitle.textContent = 'Результаты поиска';
+          el.listTopicCount.textContent = list.length + ' из ' + TERMS.length;
+          el.searchCount.textContent = 'Найдено: ' + list.length;
+          el.topicNavFooter.style.display = 'none';
+        } else {
+          el.listTopicTitle.textContent = currentTopic.title;
+          el.listTopicCount.textContent = list.length + ' терминов';
+          el.searchCount.textContent = '';
+          el.topicNavFooter.style.display = 'flex';
+          el.btnPrevTopic.disabled = state.topicId <= 1;
+          el.btnNextTopic.disabled = state.topicId >= TOPICS.length;
+        }
+
+        el.termList.innerHTML = '';
+        if (list.length === 0) {
+          const li = document.createElement('li');
+          li.className = 'empty-state';
+          li.textContent = 'По запросу ничего не найдено. Попробуйте другой термин или сокращение.';
+          el.termList.appendChild(li);
+          return;
+        }
+
+        list.forEach((term) => {
+          const li = document.createElement('li');
+          li.className = 'term-item';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'term-btn' + (term.id === state.selectedTermId ? ' active' : '');
+          const topicMeta = isSearching
+            ? '<span class="term-subtopic">' + TOPICS.find((x) => x.id === term.topicId).short + '</span>'
+            : '';
+          const mark = state.learnedIds.has(term.id) ? '✓' : '';
+          btn.innerHTML =
+            '<span class="term-code">' + term.id + '</span>' +
+            '<span class="term-name">' + term.name + topicMeta + '</span>' +
+            '<span class="term-mark" aria-label="Изучено">' + mark + '</span>';
+          btn.addEventListener('click', () => {
+            state.selectedTermId = term.id;
+            renderTermList(list);
+            renderDetail(list);
+            if (window.innerWidth <= 860) {
+              el.detailPanel.classList.add('mobile-open');
+              el.detailPanel.scrollTop = 0;
+            }
+          });
+          li.appendChild(btn);
+          el.termList.appendChild(li);
+        });
+      }
+
+      function renderDetail(list) {
+        if (list.length === 0) {
+          el.detailTitle.textContent = 'Ничего не выбрано';
+          el.detailIndex.textContent = '—';
+          el.detailKind.textContent = 'Поиск';
+          el.detailDef.textContent = 'Измените поисковый запрос или выберите тему в верхней панели.';
+          el.detailFormulaWrap.hidden = true;
+          el.detailExampleWrap.hidden = true;
+          el.veilBox.hidden = true;
+          el.detailContent.hidden = false;
+          el.btnToggleLearned.disabled = true;
+          el.btnPrevTerm.disabled = true;
+          el.btnNextTerm.disabled = true;
+          return;
+        }
+
+        let idx = list.findIndex((t) => t.id === state.selectedTermId);
+        if (idx === -1) {
+          idx = 0;
+          state.selectedTermId = list[0].id;
+        }
+        const term = list[idx];
+        const topic = TOPICS.find((t) => t.id === term.topicId);
+        const isLearned = state.learnedIds.has(term.id);
+
+        el.detailIndex.textContent = 'Карточка ' + term.id + ' · ' + topic.short;
+        el.detailKind.textContent = term.kind;
+        el.detailTitle.textContent = term.name;
+
+        el.btnToggleLearned.disabled = false;
+        el.btnToggleLearned.textContent = isLearned ? '✓ Изучено' : 'Отметить изученным';
+        el.btnToggleLearned.className = isLearned ? 'btn btn-ok' : 'btn';
+
+        const isHiddenBySelfCheck = state.selfCheck && !state.revealedIds.has(term.id);
+        el.veilBox.hidden = !isHiddenBySelfCheck;
+        el.detailContent.hidden = isHiddenBySelfCheck;
+
+        el.detailDef.textContent = term.def;
+
+        if (term.formula) {
+          el.detailFormulaWrap.hidden = false;
+          el.detailFormula.innerHTML = term.formula;
+          el.detailFormulaNote.textContent = term.formulaNote || '';
+        } else {
+          el.detailFormulaWrap.hidden = true;
+        }
+
+        if (term.example) {
+          el.detailExampleWrap.hidden = false;
+          el.detailExample.innerHTML = term.example;
+        } else {
+          el.detailExampleWrap.hidden = true;
+        }
+
+        el.btnPrevTerm.disabled = idx <= 0;
+        el.btnNextTerm.disabled = idx >= list.length - 1;
+        el.btnGoTopicTest.dataset.topicId = String(term.topicId);
+      }
+
+      function renderCatalog() {
+        updateProgressUI();
+        renderTopics();
+        const list = getFilteredTerms();
+        if (list.length > 0 && !list.some((t) => t.id === state.selectedTermId)) {
+          state.selectedTermId = list[0].id;
+        }
+        renderTermList(list);
+        renderDetail(list);
+      }
+
+      // Mode switching
+      function setMode(mode) {
+        state.mode = mode;
+        const isCat = mode === 'catalog';
+        el.viewCatalog.hidden = !isCat;
+        el.viewTest.hidden = isCat;
+        el.btnModeCatalog.classList.toggle('active', isCat);
+        el.btnModeTest.classList.toggle('active', !isCat);
+        if (!isCat && !state.test) {
+          showTestScreen('setup');
+        }
+      }
+
+      // Test Engine
+      function populateTestScope() {
+        el.testScopeSelect.innerHTML = '';
+        const optAll = document.createElement('option');
+        optAll.value = 'all';
+        optAll.textContent = 'Полный тест по всей дисциплине (24 вопроса)';
+        el.testScopeSelect.appendChild(optAll);
+
+        TOPICS.forEach((t) => {
+          const count = QUESTIONS.filter((q) => q.topicId === t.id).length;
+          const opt = document.createElement('option');
+          opt.value = String(t.id);
+          opt.textContent = t.title + ' (' + count + ' вопр.)';
+          el.testScopeSelect.appendChild(opt);
+        });
+      }
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function showTestScreen(screen) {
+        el.testSetup.hidden = screen !== 'setup';
+        el.testRun.hidden = screen !== 'run';
+        el.testResults.hidden = screen !== 'results';
+      }
+
+      function startTest(scopeValue) {
+        const scope = scopeValue || el.testScopeSelect.value;
+        let pool = scope === 'all'
+          ? QUESTIONS.slice()
+          : QUESTIONS.filter((q) => String(q.topicId) === String(scope));
+
+        if (el.chkShuffleQ.checked) {
+          pool = shuffleArray(pool);
+        }
+
+        const shuffleOpts = el.chkShuffleA.checked;
+        const items = pool.map((q) => {
+          const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+          const prepared = shuffleOpts ? shuffleArray(indexed) : indexed;
+          return {
+            id: q.id,
+            topicId: q.topicId,
+            q: q.q,
+            exp: q.exp,
+            options: prepared,
+            chosen: null
+          };
+        });
+
+        state.test = {
+          items,
+          current: 0,
+          finished: false
+        };
+        showTestScreen('run');
+        renderTestQuestion();
+      }
+
+      function renderTestQuestion() {
+        const t = state.test;
+        if (!t) return;
+        const item = t.items[t.current];
+        const total = t.items.length;
+        const topic = TOPICS.find((x) => x.id === item.topicId);
+
+        el.testRunHeading.textContent = 'Вопрос ' + (t.current + 1) + ' из ' + total;
+        el.qTopicTag.textContent = topic.title;
+        el.qText.textContent = item.q;
+
+        // Matrix
+        el.qMatrix.innerHTML = '';
+        t.items.forEach((it, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-cell' +
+            (idx === t.current ? ' current' : '') +
+            (it.chosen !== null ? ' answered' : '');
+          btn.textContent = String(idx + 1);
+          btn.title = 'Перейти к вопросу ' + (idx + 1);
+          btn.addEventListener('click', () => {
+            t.current = idx;
+            renderTestQuestion();
+          });
+          el.qMatrix.appendChild(btn);
+        });
+
+        // Options
+        el.qOptions.innerHTML = '';
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn' + (item.chosen === idx ? ' selected' : '');
+          btn.innerHTML = '<span class="opt-key">' + (idx + 1) + '</span><span>' + opt.text + '</span>';
+          btn.addEventListener('click', () => {
+            item.chosen = idx;
+            renderTestQuestion();
+          });
+          el.qOptions.appendChild(btn);
+        });
+
+        el.btnPrevQ.disabled = t.current <= 0;
+        el.btnNextQ.disabled = t.current >= total - 1;
+      }
+
+      function finishTest() {
+        const t = state.test;
+        if (!t) return;
+        t.finished = true;
+
+        const total = t.items.length;
+        let correctCount = 0;
+        const byTopic = {};
+
+        t.items.forEach((it) => {
+          if (!byTopic[it.topicId]) byTopic[it.topicId] = { ok: 0, total: 0 };
+          byTopic[it.topicId].total += 1;
+          const isOk = it.chosen !== null && it.options[it.chosen].isCorrect;
+          if (isOk) {
+            correctCount += 1;
+            byTopic[it.topicId].ok += 1;
+          }
+        });
+
+        const pct = Math.round((correctCount / total) * 100);
+        let grade = '2 (неуд.)';
+        if (pct >= 85) grade = '5 (отлично)';
+        else if (pct >= 70) grade = '4 (хорошо)';
+        else if (pct >= 55) grade = '3 (удовл.)';
+
+        el.resCorrect.textContent = correctCount + ' / ' + total;
+        el.resPercent.textContent = pct + '%';
+        el.resGrade.textContent = grade;
+
+        el.resTopicStats.innerHTML = '';
+        TOPICS.forEach((topic) => {
+          const st = byTopic[topic.id];
+          if (!st) return;
+          const p = Math.round((st.ok / st.total) * 100);
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + topic.title + '</td>' +
+            '<td class="num-col">' + st.ok + ' / ' + st.total + '</td>' +
+            '<td class="num-col">' + p + '%</td>';
+          el.resTopicStats.appendChild(tr);
+        });
+
+        state.reviewFilter = 'all';
+        document.querySelectorAll('.filter-pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.filter === 'all');
+        });
+        renderReviewList();
+        showTestScreen('results');
+      }
+
+      function renderReviewList() {
+        const t = state.test;
+        if (!t) return;
+        el.reviewList.innerHTML = '';
+
+        const filtered = t.items.filter((it) => {
+          const isOk = it.chosen !== null && it.options[it.chosen].isCorrect;
+          if (state.reviewFilter === 'wrong') return !isOk;
+          if (state.reviewFilter === 'right') return isOk;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const div = document.createElement('div');
+          div.className = 'empty-state';
+          div.textContent = state.reviewFilter === 'wrong'
+            ? 'Ошибок нет — все ответы верные.'
+            : 'В этой категории нет вопросов.';
+          el.reviewList.appendChild(div);
+          return;
+        }
+
+        filtered.forEach((it) => {
+          const idx = t.items.indexOf(it) + 1;
+          const isOk = it.chosen !== null && it.options[it.chosen].isCorrect;
+          const userAns = it.chosen !== null ? it.options[it.chosen].text : 'Ответ не выбран';
+          const rightAns = it.options.find((o) => o.isCorrect).text;
+
+          const card = document.createElement('div');
+          card.className = 'review-item ' + (isOk ? 'is-ok' : 'is-bad');
+          card.innerHTML =
+            '<p class="review-q">' + idx + '. ' + it.q + '</p>' +
+            '<p class="review-meta"><strong>Ваш ответ:</strong> ' + userAns + (isOk ? ' ✓' : ' ✗') + '</p>' +
+            (!isOk ? '<p class="review-meta"><strong>Верный ответ:</strong> ' + rightAns + '</p>' : '') +
+            '<div class="review-exp">' + it.exp + '</div>';
+          el.reviewList.appendChild(card);
+        });
+      }
+
+      // Event Listeners
+      el.btnModeCatalog.addEventListener('click', () => setMode('catalog'));
+      el.btnModeTest.addEventListener('click', () => setMode('test'));
+
+      el.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      el.toggleSelfCheck.addEventListener('change', (e) => {
+        state.selfCheck = e.target.checked;
+        state.revealedIds.clear();
+        renderDetail(getFilteredTerms());
+      });
+
+      el.btnRevealCard.addEventListener('click', () => {
+        state.revealedIds.add(state.selectedTermId);
+        renderDetail(getFilteredTerms());
+      });
+
+      el.btnToggleLearned.addEventListener('click', () => {
+        if (state.learnedIds.has(state.selectedTermId)) {
+          state.learnedIds.delete(state.selectedTermId);
+        } else {
+          state.learnedIds.add(state.selectedTermId);
+        }
+        saveLearned();
+        renderCatalog();
+      });
+
+      el.btnResetAsk.addEventListener('click', () => {
+        el.btnResetAsk.hidden = true;
+        el.resetConfirmBox.hidden = false;
+      });
+
+      el.btnResetNo.addEventListener('click', () => {
+        el.resetConfirmBox.hidden = true;
+        el.btnResetAsk.hidden = false;
+      });
+
+      el.btnResetYes.addEventListener('click', () => {
+        state.learnedIds.clear();
+        saveLearned();
+        el.resetConfirmBox.hidden = true;
+        el.btnResetAsk.hidden = false;
+        renderCatalog();
+      });
+
+      el.btnPrevTopic.addEventListener('click', () => {
+        if (state.topicId > 1) {
+          state.topicId -= 1;
+          state.selectedTermId = TERMS.find((t) => t.topicId === state.topicId).id;
+          renderCatalog();
+        }
+      });
+
+      el.btnNextTopic.addEventListener('click', () => {
+        if (state.topicId < TOPICS.length) {
+          state.topicId += 1;
+          state.selectedTermId = TERMS.find((t) => t.topicId === state.topicId).id;
+          renderCatalog();
+        }
+      });
+
+      el.btnPrevTerm.addEventListener('click', () => {
+        const list = getFilteredTerms();
+        const idx = list.findIndex((t) => t.id === state.selectedTermId);
+        if (idx > 0) {
+          state.selectedTermId = list[idx - 1].id;
+          renderTermList(list);
+          renderDetail(list);
+        }
+      });
+
+      el.btnNextTerm.addEventListener('click', () => {
+        const list = getFilteredTerms();
+        const idx = list.findIndex((t) => t.id === state.selectedTermId);
+        if (idx >= 0 && idx < list.length - 1) {
+          state.selectedTermId = list[idx + 1].id;
+          renderTermList(list);
+          renderDetail(list);
+        }
+      });
+
+      el.btnMobileClose.addEventListener('click', () => {
+        el.detailPanel.classList.remove('mobile-open');
+      });
+
+      el.btnGoTopicTest.addEventListener('click', () => {
+        const tid = el.btnGoTopicTest.dataset.topicId || String(state.topicId);
+        el.detailPanel.classList.remove('mobile-open');
+        el.testScopeSelect.value = tid;
+        setMode('test');
+        startTest(tid);
+      });
+
+      el.btnStartTest.addEventListener('click', () => startTest());
+      el.btnAbortTest.addEventListener('click', () => {
+        state.test = null;
+        showTestScreen('setup');
+      });
+      el.btnRestartTest.addEventListener('click', () => {
+        state.test = null;
+        showTestScreen('setup');
+      });
+
+      el.btnPrevQ.addEventListener('click', () => {
+        if (state.test && state.test.current > 0) {
+          state.test.current -= 1;
+          renderTestQuestion();
+        }
+      });
+
+      el.btnNextQ.addEventListener('click', () => {
+        if (state.test && state.test.current < state.test.items.length - 1) {
+          state.test.current += 1;
+          renderTestQuestion();
+        }
+      });
+
+      el.btnFinishTest.addEventListener('click', finishTest);
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reviewFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === btn));
+          renderReviewList();
+        });
+      });
+
+      // Keyboard shortcuts in test mode
+      document.addEventListener('keydown', (e) => {
+        if (state.mode !== 'test' || !state.test || state.test.finished) return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+
+        if (e.key >= '1' && e.key <= '4') {
+          const idx = Number(e.key) - 1;
+          const item = state.test.items[state.test.current];
+          if (idx < item.options.length) {
+            item.chosen = idx;
+            renderTestQuestion();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (state.test.current < state.test.items.length - 1) {
+            state.test.current += 1;
+            renderTestQuestion();
+          } else {
+            finishTest();
+          }
+        }
+      });
+
+      // Offline indicator
+      function syncOnlineStatus() {
+        el.offlineBadge.hidden = navigator.onLine !== false;
+      }
+      window.addEventListener('online', syncOnlineStatus);
+      window.addEventListener('offline', syncOnlineStatus);
+      syncOnlineStatus();
+
+      // PWA install prompt
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        el.btnInstallPwa.hidden = false;
+      });
+
+      el.btnInstallPwa.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try {
+          await deferredPrompt.userChoice;
+        } catch (_) {}
+        deferredPrompt = null;
+        el.btnInstallPwa.hidden = true;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        el.btnInstallPwa.hidden = true;
+      });
+
+      // Service Worker registration
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
+
+      // Init
+      populateTestScope();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>

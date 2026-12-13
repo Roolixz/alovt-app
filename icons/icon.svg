@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f6f4ee"/>
+  <!-- Subtle drafting grid -->
+  <g stroke="#e4dfd4" stroke-width="2">
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+  </g>
+  <!-- Hard shadow -->
+  <rect x="74" y="74" width="380" height="380" fill="#1a1917"/>
+  <!-- Main index card -->
+  <rect x="58" y="58" width="380" height="380" fill="#fdfcf9" stroke="#1a1917" stroke-width="12"/>
+  <!-- Top vermilion tab bar -->
+  <rect x="58" y="58" width="380" height="72" fill="#c93b20" stroke="#1a1917" stroke-width="12"/>
+  <!-- Index dots -->
+  <circle cx="104" cy="94" r="10" fill="#fdfcf9"/>
+  <circle cx="142" cy="94" r="10" fill="#fdfcf9"/>
+  <!-- Large Swiss typographic 01 -->
+  <text x="248" y="292" text-anchor="middle" font-family="ui-monospace, Consolas, Menlo, monospace" font-weight="700" font-size="168" fill="#1a1917" letter-spacing="-6">01</text>
+  <!-- Logic bar & caption -->
+  <line x1="108" y1="336" x2="388" y2="336" stroke="#1a1917" stroke-width="8"/>
+  <text x="248" y="394" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#c93b20" letter-spacing="4">АЛОВТ</text>
+</svg>
